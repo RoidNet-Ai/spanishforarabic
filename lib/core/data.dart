@@ -1068,6 +1068,55 @@ const a2 = Pack(
         'Yes, it was very funny.',
       ],
     ]),
+    Dialog('Reading: My day', 'قراءة: يومي', [
+      [
+        'Todas las mañanas me despierto a las siete.',
+        'كل صباح أستيقظ في السابعة.',
+        'Every morning I wake up at seven.',
+      ],
+      [
+        'En el desayuno bebo té y como pan.',
+        'في الفطور أشرب الشاي وآكل الخبز.',
+        'At breakfast I drink tea and eat bread.',
+      ],
+      [
+        'Después voy al trabajo en autobús.',
+        'بعد ذلك أذهب إلى العمل بالحافلة.',
+        'Then I go to work by bus.',
+      ],
+      [
+        'Por la noche quedo con mis amigos.',
+        'في المساء ألتقي بأصدقائي.',
+        'In the evening I meet my friends.',
+      ],
+      [
+        'Ayer fuimos al cine y nos divertimos mucho.',
+        'أمس ذهبنا إلى السينما وتسلّينا كثيراً.',
+        'Yesterday we went to the cinema and had a lot of fun.',
+      ],
+    ]),
+    Dialog('Reading: A trip to Madrid', 'قراءة: رحلة إلى مدريد', [
+      [
+        'La semana que viene voy a viajar a Madrid.',
+        'الأسبوع القادم سأسافر إلى مدريد.',
+        'Next week I am going to travel to Madrid.',
+      ],
+      [
+        'Me quedaré tres noches en un hotel.',
+        'سأبقى ثلاث ليال في فندق.',
+        'I will stay three nights in a hotel.',
+      ],
+      [
+        'Me gustaría visitar los museos y pasear por el parque.',
+        'أودّ زيارة المتاحف والتنزه في الحديقة.',
+        'I would like to visit the museums and walk in the park.',
+      ],
+      [
+        'Si hace buen tiempo, comeré en una terraza.',
+        'إن كان الطقس جميلاً سآكل على شرفة مطعم.',
+        'If the weather is nice I will eat on a terrace.',
+      ],
+    ]),
   ],
   [
     Word('farmacia', 'صيدلية', 'pharmacy', 'health'),
