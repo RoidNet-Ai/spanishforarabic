@@ -9,7 +9,7 @@ class Store {
   static Future<Store> open() async =>
       Store(await SharedPreferences.getInstance());
 
-  String get locale => _p.getString('locale') ?? AppConfig.defaultLocale;
+  String get locale => _p.getString('locale') ?? AppValues.defaultLocale;
   Future<void> setLocale(String v) => _p.setString('locale', v);
 
   /// Editable numeric setting. [def] is only a typical starting value.

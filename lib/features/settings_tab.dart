@@ -22,7 +22,7 @@ class SettingsTab extends StatefulWidget {
 
 class _SettingsTabState extends State<SettingsTab> {
   late final ctrls = {
-    for (final d in AppConfig.settings)
+    for (final d in AppValues.settings)
       d.key: TextEditingController(
         text: fmt(widget.store.d(d.key, d.def), d.dec),
       ),
@@ -62,7 +62,7 @@ class _SettingsTabState extends State<SettingsTab> {
           ],
         ),
         const Divider(height: 32),
-        for (final d in AppConfig.settings)
+        for (final d in AppValues.settings)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: TextField(

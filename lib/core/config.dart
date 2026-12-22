@@ -15,7 +15,7 @@ class SettingDef {
 }
 
 /// Single source for app-wide values.
-class AppConfig {
+class AppValues {
   static const packageName = 'com.roidnet.spanishforarabic';
   static const seed = Color(0xFF1F5F9E);
   static const defaultLocale = 'en';
