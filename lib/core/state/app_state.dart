@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:ui' show PlatformDispatcher;
 import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,10 +137,19 @@ class ProgressData {
 class ProgressNotifier extends Notifier<ProgressData> {
   static const _key = 'progress_v1';
 
+  /// First run follows the phone: an Arabic phone opens in Arabic, anything
+  /// else opens in English. The switch in Settings then wins.
+  static String get deviceLocale {
+    final code = PlatformDispatcher.instance.locale.languageCode;
+    return code == 'ar' ? 'ar' : 'en';
+  }
+
   @override
   ProgressData build() {
     final raw = ref.watch(prefsProvider).getString(_key);
-    if (raw == null || raw.isEmpty) return const ProgressData();
+    if (raw == null || raw.isEmpty) {
+      return ProgressData(localeCode: deviceLocale);
+    }
     try {
       return ProgressData.fromJson(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {
