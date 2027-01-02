@@ -1,0 +1,1 @@
+admob-app-id	spanishforarabic	no AdMob app id handling in gradle	reads android/app gradle and pubspec
