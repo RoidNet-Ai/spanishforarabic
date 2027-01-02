@@ -27,16 +27,25 @@ for loc in ar en; do
   adb root >/dev/null 2>&1
   sleep 2
   adb shell "setprop persist.sys.locale ${loc}; setprop ctl.restart zygote" >/dev/null 2>&1
-  # wait for the framework to come back
-  for i in $(seq 1 60); do
-    if adb shell pm list packages 2>/dev/null | grep -q "${PKG}"; then break; fi
+  # Wait for the package manager to know the package again after the framework
+  # restart. `pm list packages` can answer before the package's activity record
+  # is back, and `am start` then fails with "Activity class does not exist" -
+  # a race in the harness, not a defect in the app.
+  for i in $(seq 1 90); do
+    if adb shell pm path "${PKG}" 2>/dev/null | grep -q "package:"; then break; fi
     sleep 2
   done
-  sleep 5
+  sleep 8
   adb logcat -c
-  adb shell am start -W -n "${PKG}/${ACT}"
-  echo "launch exit: $?"
-  sleep 20
+  # Start with retries, and keep the last error visible if all of them fail.
+  for attempt in 1 2 3; do
+    adb shell am start -W -n "${PKG}/${ACT}" 2>&1 | tee "proof/start_${loc}_${attempt}.txt"
+    sleep 6
+    if [ -n "$(adb shell pidof "${PKG}")" ]; then break; fi
+    echo "attempt ${attempt}: process not up yet, retrying"
+    sleep 4
+  done
+  sleep 14
   PID=$(adb shell pidof "${PKG}")
   echo "locale=${loc} pid=[${PID}]"
   adb shell screencap -p "/sdcard/proof_${loc}.png"
