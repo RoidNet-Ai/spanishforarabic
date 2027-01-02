@@ -72,6 +72,8 @@ class _BannerAdBarState extends ConsumerState<BannerAdBar> {
   @override
   Widget build(BuildContext context) {
     if (ref.watch(billingProvider).pro) return const SizedBox.shrink();
+    // CAPTURE_MODE: a store frame never carries an ad.
+    if (AdConfig.captureMode) return const SizedBox.shrink();
     final ad = _ad;
     if (!_loaded || ad == null) return const SizedBox.shrink();
     return SafeArea(

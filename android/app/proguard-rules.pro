@@ -4,3 +4,7 @@
 -keep class com.google.android.ump.** { *; }
 -keep class com.revenuecat.purchases.** { *; }
 -dontwarn com.google.android.gms.ads.**
+
+# androidx.work instantiates this class by name; shrinking it away kills the app
+# inside InitializationProvider before any Dart runs.
+-keep class androidx.work.impl.WorkDatabase_Impl { <init>(); }

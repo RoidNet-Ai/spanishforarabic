@@ -40,8 +40,15 @@ android {
         versionName = flutter.versionName
         // AdMob application id: from the build environment, empty when unset
         // (ads stay off in that case, because no ad unit is configured).
+        // The release workflow passes the real id from ADMOB_APP_ID_ANDROID.
+        // Without it the manifest gets Google's test publisher, which
+        // initialises cleanly and serves nothing because the Dart side refuses
+        // to request an ad without real unit ids. An empty value is not "no
+        // ads": MobileAdsInitProvider throws while the process starts and the
+        // app dies before any Dart runs.
         manifestPlaceholders["admobAppId"] =
-            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() } ?: ""
+            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() }
+                ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
     signingConfigs {

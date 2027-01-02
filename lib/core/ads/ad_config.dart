@@ -9,7 +9,14 @@ import 'package:flutter/foundation.dart';
 class AdConfig {
   AdConfig._();
 
-  static const bool proofMode = bool.fromEnvironment('ADMOB_PROOF');
+  /// True only in the ads-proof build (profile, ADMOB_PROOF set). A release
+  /// build can never take this path, so no shipped app serves a test creative.
+  static const bool proofMode =
+      bool.fromEnvironment('ADMOB_PROOF') && !kReleaseMode;
+
+  /// True in the store-capture build: no ad may appear in a store frame.
+  static const bool captureMode =
+      bool.fromEnvironment('CAPTURE_MODE') && !kReleaseMode;
 
   static const String _bannerAndroid =
       String.fromEnvironment('ADMOB_BANNER_ANDROID');
