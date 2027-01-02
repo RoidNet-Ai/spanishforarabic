@@ -1,0 +1,36 @@
+name: CI (analyze, test, debug-signed build)
+
+on:
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: Which lane is running this build (keeps two pushers from cancelling each other)
+        required: false
+        default: default
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.lane || github.actor }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test test/widget_test.dart
+      - run: flutter build apk --release --target-platform android-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: commissioncalc-ci-apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk

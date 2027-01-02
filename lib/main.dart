@@ -1,32 +1,18 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/config.dart';
-import 'core/store.dart';
-import 'features/home_page.dart';
+import 'app.dart';
+import 'core/ads/ad_service.dart';
+import 'core/state/app_state.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(SpanishForArabic(store: await Store.open()));
-}
-
-class SpanishForArabic extends StatelessWidget {
-  const SpanishForArabic({super.key, required this.store});
-  final Store store;
-
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: AppValues.seed),
-    ),
-    darkTheme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppValues.seed,
-        brightness: Brightness.dark,
-      ),
-    ),
-    home: HomePage(store: store),
-  );
+  final prefs = await SharedPreferences.getInstance();
+  // Consent, then the ads SDK. Never blocks the first frame.
+  AdService.instance.start();
+  runApp(ProviderScope(
+    overrides: [prefsProvider.overrideWithValue(prefs)],
+    child: const SpanishForArabicApp(),
+  ));
 }
