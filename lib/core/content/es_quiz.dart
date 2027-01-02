@@ -99,7 +99,7 @@ const List<QuizItem> quiz = [
     stemEn: 'Which sentence asks the price?',
     options: ['¿Dónde cuesta?', '¿Cuánto cuesta?', '¿Quién cuesta?', '¿Cómo cuesta?'],
     answer: 1,
-    whyAr: 'السؤال عن السعر: ¿Cuánto cuesta?',
+    whyAr: 'السؤال عن السعر: \u2066¿Cuánto cuesta?\u2069',
     whyEn: 'Asking a price: ¿Cuánto cuesta?',
   ),
   QuizItem(
@@ -248,11 +248,11 @@ const List<QuizItem> quiz = [
   ),
   QuizItem(
     id: 'q28',
-    stemAr: 'أكمل السؤال: ___ te llamas?',
+    stemAr: 'أكمل السؤال: \u2066___ te llamas?\u2069',
     stemEn: 'Complete the question: ___ te llamas?',
     options: ['Cómo', 'Dónde', 'Cuándo', 'Cuánto'],
     answer: 0,
-    whyAr: 'السؤال عن الاسم: ¿Cómo te llamas?',
+    whyAr: 'السؤال عن الاسم: \u2066¿Cómo te llamas?\u2069',
     whyEn: 'Asking a name: ¿Cómo te llamas?',
   ),
   QuizItem(

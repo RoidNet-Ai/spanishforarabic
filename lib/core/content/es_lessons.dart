@@ -22,7 +22,7 @@ const List<Lesson> lessons = [
       LessonStep(
         titleAr: 'الاسم والعمر',
         titleEn: 'Name and age',
-        bodyAr: 'لتقول اسمك: Me llamo + الاسم. وللسؤال: ¿Cómo te llamas? وللعمر نستخدم فعل tener: Tengo veinte años.',
+        bodyAr: 'لتقول اسمك: Me llamo + الاسم. وللسؤال: \u2066¿Cómo te llamas?\u2069 وللعمر نستخدم فعل tener: Tengo veinte años.',
         examples: [
           Example('Me llamo Laila.', 'اسمي ليلى.', 'My name is Laila.'),
           Example('¿Cómo te llamas?', 'ما اسمك؟', 'What is your name?'),
@@ -32,7 +32,7 @@ const List<Lesson> lessons = [
       LessonStep(
         titleAr: 'من أين أنت',
         titleEn: 'Where you are from',
-        bodyAr: 'نستخدم فعل ser مع البلد: Soy de Argelia. وللسؤال: ¿De dónde eres?',
+        bodyAr: 'نستخدم فعل ser مع البلد: Soy de Argelia. وللسؤال: \u2066¿De dónde eres?\u2069',
         examples: [
           Example('Soy de Marruecos.', 'أنا من المغرب.', 'I am from Morocco.'),
           Example('¿De dónde eres?', 'من أين أنت؟', 'Where are you from?'),
@@ -336,7 +336,7 @@ const List<Lesson> lessons = [
       LessonStep(
         titleAr: 'السعر',
         titleEn: 'Prices',
-        bodyAr: 'للسؤال عن السعر: ¿Cuánto cuesta? وللجمع: ¿Cuánto cuestan?',
+        bodyAr: 'للسؤال عن السعر: \u2066¿Cuánto cuesta?\u2069 وللجمع: \u2066¿Cuánto cuestan?\u2069',
         examples: [
           Example('¿Cuánto cuesta el pan?', 'كم سعر الخبز؟', 'How much is the bread?'),
           Example('Cuesta tres euros.', 'سعره ثلاثة يورو.', 'It costs three euros.'),
