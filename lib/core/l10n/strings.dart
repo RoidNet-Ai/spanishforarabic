@@ -138,6 +138,7 @@ class L10n {
     'of': 'of',
     'close': 'Close',
     'errorGeneric': 'Something went wrong. Please try again.',
+    'plansUnavailable': 'Plans open when the app is live in the store. Everything you already have stays open.',
     'offline': 'You are offline. The app still works.',
   };
 
@@ -259,6 +260,7 @@ class L10n {
     'of': 'من',
     'close': 'إغلاق',
     'errorGeneric': 'حدث خطأ. حاول مرة أخرى.',
+    'plansUnavailable': 'تفتح الخطط عند نشر التطبيق في المتجر. كل ما لديك مفتوح كما هو.',
     'offline': 'أنت بدون إنترنت. التطبيق يعمل.',
   };
 }

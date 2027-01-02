@@ -146,7 +146,7 @@ class _PaywallPageState extends ConsumerState<PaywallPage> {
             else if (available.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Text(l.t('errorGeneric')),
+                child: Text(l.t('plansUnavailable')),
               )
             else
               for (final kind in available)

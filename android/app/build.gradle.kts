@@ -38,6 +38,10 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // AdMob application id: from the build environment, empty when unset
+        // (ads stay off in that case, because no ad unit is configured).
+        manifestPlaceholders["admobAppId"] =
+            System.getenv("ADMOB_APP_ID_ANDROID")?.takeIf { it.isNotEmpty() } ?: ""
     }
 
     signingConfigs {
