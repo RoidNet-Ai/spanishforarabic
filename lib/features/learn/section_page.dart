@@ -32,6 +32,8 @@ class SectionPage extends ConsumerWidget {
             child: Center(
               child: Text(
                 '$open / $total',
+                // A count is read left to right even in an Arabic screen.
+                textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.labelLarge,
               ),
             ),

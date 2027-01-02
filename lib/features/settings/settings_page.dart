@@ -165,13 +165,17 @@ class SettingsPage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: 8),
-          FutureBuilder<PackageInfo>(
-            future: PackageInfo.fromPlatform(),
-            builder: (context, snap) => Text(
-              '${l.t('version')} ${snap.data?.version ?? ''} (${snap.data?.buildNumber ?? ''})',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall,
-            ),
+          FutureBuilder<PackageInfo?>(
+            future: _packageInfo(),
+            builder: (context, snap) {
+              final info = snap.data;
+              if (info == null) return const SizedBox.shrink();
+              return Text(
+                '${l.t('version')} ${info.version} (${info.buildNumber})',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall,
+              );
+            },
           ),
           if (AdConfig.proofMode) ...[
             const SizedBox(height: 12),
@@ -183,6 +187,16 @@ class SettingsPage extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  /// Package info is missing in widget tests and on a platform without the
+  /// plugin; the version line simply does not draw then.
+  static Future<PackageInfo?> _packageInfo() async {
+    try {
+      return await PackageInfo.fromPlatform();
+    } catch (_) {
+      return null;
+    }
   }
 
   Future<void> _share(BuildContext context, L10n l) async {
